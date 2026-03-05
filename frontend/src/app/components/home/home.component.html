@@ -1,0 +1,28 @@
+<div class="navbar">
+  <button class="button" (click)="goTo('/pay')">Pay</button>
+  <button class="button secondary" (click)="goTo('/history')">History</button>
+  <button class="button ghost" (click)="logout()">Logout</button>
+</div>
+
+<div class="grid grid-2">
+  <div class="tile">
+    <h3>Pay with UPI</h3>
+    <p class="muted">Send money instantly with built-in fraud detection.</p>
+    <button class="button" (click)="goTo('/pay')">Start Payment</button>
+  </div>
+  <div class="tile">
+    <h3>Recent Activity</h3>
+    <p class="muted">Review the latest fraud checks and outcomes.</p>
+    <button class="button secondary" (click)="goTo('/history')">View History</button>
+  </div>
+  <div class="tile">
+    <h3>Safety Status</h3>
+    <p class="muted">Your account is protected with real-time ML monitoring.</p>
+    <div class="badge safe">Protected</div>
+  </div>
+  <div class="tile">
+    <h3>Profile</h3>
+    <p class="muted">Secure your identity and keep alerts on.</p>
+    <button class="button ghost" (click)="logout()">Logout</button>
+  </div>
+</div>

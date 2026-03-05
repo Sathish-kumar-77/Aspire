@@ -1,0 +1,36 @@
+<div class="navbar">
+  <button class="button ghost" routerLink="/home">Back</button>
+</div>
+
+<div class="card" style="max-width: 640px; margin: 0 auto;">
+  <h3>Pay via UPI</h3>
+  <p class="muted">We check every transaction instantly using ML signals.</p>
+  <div class="grid" style="margin-top: 16px;">
+    <label>
+      UPI ID
+      <input class="input" [(ngModel)]="upiId" placeholder="name@bank" />
+    </label>
+    <label>
+      Amount (₹)
+      <input class="input" type="number" [(ngModel)]="amount" min="1" />
+    </label>
+    <label>
+      Note
+      <input class="input" [(ngModel)]="note" placeholder="Dinner, rent, etc." />
+    </label>
+    <label>
+      City
+      <input class="input" [(ngModel)]="city" placeholder="City" />
+    </label>
+  </div>
+  <div class="muted" *ngIf="errorMessage" style="margin-top: 12px; color: var(--danger);">
+    {{ errorMessage }}
+  </div>
+  <button class="button" style="margin-top: 20px; width: 100%;" (click)="submitPayment()" [disabled]="isLoading">
+    {{ isLoading ? 'Processing...' : 'Pay' }}
+  </button>
+  <div style="margin-top: 16px;" *ngIf="isLoading">
+    <div class="progress"><span style="width: 70%"></span></div>
+    <div class="muted" style="margin-top: 8px;">Scoring risk signals and running model...</div>
+  </div>
+</div>
