@@ -1,0 +1,23 @@
+<div class="card" style="max-width: 440px; margin: 0 auto;">
+  <h3>{{ isRegistering ? 'Create account' : 'Welcome back' }}</h3>
+  <p class="muted">Login to your UPI wallet to continue.</p>
+  <div class="grid" style="margin-top: 16px;">
+    <label>
+      Email
+      <input class="input" type="email" [(ngModel)]="email" placeholder="you@example.com" />
+    </label>
+    <label>
+      Password
+      <input class="input" type="password" [(ngModel)]="password" placeholder="••••••" />
+    </label>
+  </div>
+  <div class="muted" *ngIf="errorMessage" style="margin-top: 10px; color: var(--danger);">
+    {{ errorMessage }}
+  </div>
+  <button class="button" style="margin-top: 18px; width: 100%;" (click)="submit()" [disabled]="isLoading">
+    {{ isLoading ? 'Processing...' : (isRegistering ? 'Register' : 'Login') }}
+  </button>
+  <button class="button ghost" style="margin-top: 12px; width: 100%;" (click)="isRegistering = !isRegistering">
+    {{ isRegistering ? 'Have an account? Login' : 'New user? Register' }}
+  </button>
+</div>

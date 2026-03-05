@@ -1,0 +1,23 @@
+<div class="navbar">
+  <button class="button ghost" routerLink="/home">Back</button>
+</div>
+
+<div class="card">
+  <h3>Transaction History</h3>
+  <p class="muted">Latest transactions scored by the model.</p>
+
+  <div *ngIf="isLoading" class="muted" style="margin-top: 12px;">Loading...</div>
+
+  <div class="list" style="margin-top: 12px;" *ngIf="!isLoading">
+    <div class="list-item" *ngFor="let tx of transactions">
+      <div>
+        <div><strong>{{ tx.upiId }}</strong> • ₹{{ tx.amount }}</div>
+        <div class="muted">{{ tx.createdAt | date: 'short' }} • {{ tx.note }}</div>
+      </div>
+      <div style="text-align: right;">
+        <span class="badge" [ngClass]="tx.decision === 'Fraud' ? 'fraud' : 'safe'">{{ tx.decision }}</span>
+        <div class="muted">{{ (tx.probability * 100) | number: '1.0-2' }}%</div>
+      </div>
+    </div>
+  </div>
+</div>
